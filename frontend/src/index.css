@@ -1,27 +1,98 @@
 
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+/* =========================================
+   SOLARIS — GLOBAL DESIGN SYSTEM
+========================================= */
+
+@import url(
+  'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap'
+);
 
 :root {
+
+  /* MAIN COLOR PALETTE */
+
+  --teal: #347572;
+  --teal-dark: #255956;
+  --teal-light: #d6e7e5;
+
+  --navy: #1c2535;
+
+  --amber: #c98432;
+  --amber-dark: #985c20;
+  --amber-light: #f5e6d3;
+
+  --sky: #b5cddd;
+
+  --slate: #687386;
+
+  --white: #f8fafc;
+
+  /* GLASS SURFACES */
+
+  --glass: rgba(255, 255, 255, 0.62);
+
+  --glass-border: rgba(255, 255, 255, 0.95);
+
+  /* TYPOGRAPHY */
+
   font-family: "DM Sans", Arial, sans-serif;
-  color: #20392f;
-  background: #eef3ed;
+
+  color: var(--navy);
+
+  background: #dce8ef;
+
   font-synthesis: none;
+
   text-rendering: optimizeLegibility;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  color-scheme: light;
 }
 
-* {
+/* GLOBAL RESET */
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
-body {
+/* FIXED SCREEN */
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
+  padding: 0;
+
+  overflow: hidden;
 }
 
-button, input, select {
+body {
+  min-width: 0;
+}
+
+/* TYPOGRAPHY RESET */
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin-top: 0;
+}
+
+/* FORM ELEMENTS */
+
+button,
+input,
+select,
+textarea {
   font: inherit;
 }
 
@@ -29,16 +100,65 @@ button {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
 button:focus-visible,
-input:focus-visible {
-  outline: 3px solid #7caf8c;
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #347572;
   outline-offset: 3px;
 }
 
-h1, h2, h3, p {
-  margin-top: 0;
+/* LINKS */
+
+a {
+  color: var(--teal-dark);
+  text-decoration: none;
 }
 
-#root {
-  min-height: 100vh;
+a:hover {
+  text-decoration: underline;
+}
+
+/* IMAGES */
+
+img,
+svg {
+  max-width: 100%;
+}
+
+/* TEXT SELECTION */
+
+::selection {
+  background: #b9d7d4;
+  color: #1c2535;
+}
+
+/* FALLBACK INTERNAL SCROLLBARS */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9eb9c1 transparent;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9eb9c1;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #347572;
 }
